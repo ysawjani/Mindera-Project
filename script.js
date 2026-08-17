@@ -29,12 +29,13 @@ themeBtn.addEventListener("click", () => {
   }
 });
 
-clearBtn.addEventListener("click", () => {
-  storedDictionary = {}
-  updateStorage(storedDictionary)
-  document.querySelector("ul").remove()
-  localStorage.clear()
+  
 
+
+clearBtn.addEventListener("click", () => {
+  storedDictionary = {};
+  updateStorage(storedDictionary);
+  taskList.innerHTML = "";
 });
 
 function display_localstorage(storedDictionary) {
@@ -54,40 +55,30 @@ function updateStorage(storedDictionary) {
 
 
 function addTask(storedDictionary) {
-  const taskText = taskInput.value;
-  
-  let randomNum = Math.random();
-  console.log(randomNum); 
+  const taskText = taskInput.value.trim();
 
-  storedDictionary[randomNum] = {
-    "text": taskText,
-    "strike": "no"
+  if (taskText === "") {
+    taskInput.classList.add("error-input");
+    return;
   }
 
-  //storedArray.push(taskText)
+  taskInput.classList.remove("error-input");
 
-  updateStorage(storedDictionary)
-  displayTask(randomNum, taskText)
+  const randomNum = Math.random();
+
+  storedDictionary[randomNum] = {
+    text: taskText,
+    strike: "no"
+  };
+
+  updateStorage(storedDictionary);
+  displayTask(randomNum, taskText);
 }
 
 
 
 // 3. ADD TASK FUNCTION
 function displayTask(randomNum, taskText) {
-  if (taskText === "") {
-    //alert("Cannot Add Empty Tasks")
-
-    const input = document.querySelector('#task-input');
-
-    input.classList.add('error-input');
-      
-    return; // Don't add empty tasks
-  } else {
-    const input = document.querySelector('#task-input');
-    input.classList.remove('error-input');
-  }
-    
-
   // TASK: Create a new <li> element
   // TASK: Set the innerHTML to include the taskText and a "Delete" button
   // TASK: Append the <li> to the taskList
@@ -96,7 +87,7 @@ function displayTask(randomNum, taskText) {
   
 
   li.innerHTML = `
-    <span id="${randomNum}">${taskText}</span>
+    <span>${taskText}</span>
     <button class='delete-btn'> Delete </button>
     `
 
